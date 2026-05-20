@@ -1,0 +1,21 @@
+app: nanocloud-automation-service
+project: nanocloud-labs
+engine: jsc-wintercg
+version: 1.0.0
+
+build:
+  command: npm run build:server
+
+commands:
+  server:
+    exe: node server/src/index.js
+
+redirects:
+  - from: /.*
+    to: server
+
+env:
+  NODE_ENV: "production"
+  CONCURRENCY_LIMIT: "5"
+  # Secure connection parameters for out-of-sandbox browser automation clusters
+  BROWSER_WS_ENDPOINT: "wss://chrome.browserless.io?token=YOUR_BROWSERLESS_TOKEN"
